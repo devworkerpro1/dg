@@ -15,7 +15,7 @@ jobs:
         with:
           script: |
             const stop = new Set(['the', 'and', 'for', 'when', 'with', 'not', 'are', 'you', 'can', 'does']);
-            const tokens = (t) => new Set(t.lowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !stop.has(w)));
+            const tokens = (t) => new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !stop.has(w)));
             const me = context.payload.issue;
             const mine = tokens(me.title);
             const all = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, state: 'all', per_page: 100 });
